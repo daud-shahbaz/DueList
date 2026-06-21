@@ -1,0 +1,109 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <title>DueList</title>
+    <meta charset="UTF-8">
+    <meta http-equiv="X-UA-Compatible" content="IE=edge">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link href="./popup.css" rel="stylesheet">
+</head>
+<body>
+    <div class="header">
+        <div class="logo-area">
+            <h1>DueList</h1>
+        </div>
+        <div class="header-actions">
+            <button id="add-button" class="btn primary">Add new</button>
+            <div class="data-controls">
+                <button id="export-btn" class="btn icon-only" title="Export backup (.json)" aria-label="Export backup">&#8595;</button>
+                <button id="import-btn" class="btn icon-only" title="Import backup (.json)" aria-label="Import backup">&#8593;</button>
+                <input type="file" id="import-file" accept=".json" style="display:none;">
+            </div>
+        </div>
+    </div>
+
+    <div id="stats-strip" class="stats-strip"></div>
+
+    <div class="toolbar">
+        <input type="text" id="search-input" placeholder="Search applications..." class="search-input">
+        <select id="filter-status" class="filter-select">
+            <option value="all">All statuses</option>
+            <option value="To Apply">To apply</option>
+            <option value="Applied">Applied</option>
+            <option value="Interview">Interview</option>
+            <option value="Offer">Offer</option>
+            <option value="Rejected">Rejected</option>
+        </select>
+    </div>
+
+    <div id="add-form" class="modal-form" style="display:none;">
+        <h2 id="form-header">Add application</h2>
+        <input type="hidden" id="edit-id">
+        <div class="form-group">
+            <label for="form-title">Title</label>
+            <input type="text" id="form-title" placeholder="Application title">
+        </div>
+        <div class="form-group">
+            <label for="form-url">URL</label>
+            <input type="url" id="form-url" placeholder="https://example.com">
+        </div>
+        <div class="form-row">
+            <div class="form-group">
+                <label for="form-deadline">Deadline</label>
+                <input type="date" id="form-deadline">
+            </div>
+            <div class="form-group">
+                <label for="form-update-date">Update expected</label>
+                <input type="date" id="form-update-date">
+            </div>
+        </div>
+        <div class="form-group">
+            <label for="form-status-select">Status</label>
+            <select id="form-status-select">
+                <option value="To Apply">To apply</option>
+                <option value="Applied">Applied</option>
+                <option value="Interview">Interview</option>
+                <option value="Offer">Offer</option>
+                <option value="Rejected">Rejected</option>
+            </select>
+        </div>
+        <div class="form-group">
+            <label for="form-notes">Notes <span class="optional">optional</span></label>
+            <textarea id="form-notes" placeholder="Contact, referral, requirements..." rows="2"></textarea>
+        </div>
+        <div class="form-actions">
+            <button id="cancel-button" class="btn secondary">Cancel</button>
+            <button id="save-button" class="btn primary">Save</button>
+        </div>
+    </div>
+
+    <ul id="mission-list"></ul>
+
+    <template id="list_template">
+        <li class="mission-item">
+            <div class="urgency-bar"></div>
+            <div class="item-content">
+                <div class="title-row">
+                    <h3 class="title">Application name</h3>
+                    <div class="actions">
+                        <button class="edit-button btn small" aria-label="Edit">Edit</button>
+                        <button class="delete-button btn small danger" aria-label="Delete">Delete</button>
+                    </div>
+                </div>
+                <div class="details-row">
+                    <span class="status-badge">Status</span>
+                    <span class="deadline-badge"></span>
+                    <span class="update-date"></span>
+                </div>
+                <div class="notes-row" style="display:none;"></div>
+                <a href="#" class="link" target="_blank" rel="noopener">Open link &#8599;</a>
+            </div>
+        </li>
+    </template>
+
+    <div id="toast" class="toast" style="display:none;"></div>
+
+    <script src="storage.js"></script>
+    <script src="popup.js"></script>
+</body>
+</html>
